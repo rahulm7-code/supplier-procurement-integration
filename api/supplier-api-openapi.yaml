@@ -1,0 +1,204 @@
+openapi: 3.0.3
+
+info:
+  title: Supplier Quote API
+  version: 1.0.0
+  description: >
+    API contract for retrieving supplier quote, availability,
+    MOQ, lead-time, and pricing information.
+
+servers:
+  - url: https://api.example.com
+
+paths:
+  /suppliers/{supplierId}/quotes/{sku}:
+    get:
+      summary: Retrieve supplier quote for a product
+      operationId: getSupplierQuote
+
+      parameters:
+        - name: supplierId
+          in: path
+          required: true
+          description: Unique supplier identifier
+          schema:
+            type: string
+          example: SUP-102
+
+        - name: sku
+          in: path
+          required: true
+          description: Product SKU
+          schema:
+            type: string
+          example: LAP-100
+
+        - name: requestedQuantity
+          in: query
+          required: true
+          description: Quantity required by procurement
+          schema:
+            type: integer
+            minimum: 1
+          example: 48
+
+      responses:
+        "200":
+          description: Supplier quote retrieved successfully
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - quote_id
+                  - supplier_id
+                  - sku
+                  - unit_price
+                  - currency
+                  - available_quantity
+                  - minimum_order_quantity
+                  - lead_time_days
+                  - quote_expiration_date
+
+                properties:
+                  quote_id:
+                    type: string
+
+                  supplier_id:
+                    type: string
+
+                  sku:
+                    type: string
+
+                  unit_price:
+                    type: number
+                    format: double
+                    minimum: 0
+                    exclusiveMinimum: true
+
+                  currency:
+                    type: string
+                    pattern: "^[A-Z]{3}$"
+
+                  available_quantity:
+                    type: integer
+                    minimum: 0
+
+                  minimum_order_quantity:
+                    type: integer
+                    minimum: 1
+
+                  lead_time_days:
+                    type: integer
+                    minimum: 0
+
+                  quote_expiration_date:
+                    type: string
+                    format: date
+              example:
+                quote_id: Q-10045
+                supplier_id: SUP-102
+                sku: LAP-100
+                unit_price: 420.00
+                currency: EUR
+                available_quantity: 100
+                minimum_order_quantity: 10
+                lead_time_days: 8
+                quote_expiration_date: "2026-12-15"
+
+        "400":
+          description: Invalid request parameters
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+              example:
+                error_code: INVALID_REQUEST
+                message: requestedQuantity must be greater than 0.
+
+        "404":
+          description: Supplier or SKU not found
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+              example:
+                error_code: RESOURCE_NOT_FOUND
+                message: Supplier or SKU could not be found.
+
+        "500":
+          description: Supplier service error
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ErrorResponse"
+
+              example:
+                error_code: SUPPLIER_SERVICE_ERROR
+                message: The supplier quote service is currently unavailable.
+
+components:
+  schemas:
+    SupplierQuote:
+      type: object
+      required:
+        - quote_id
+        - supplier_id
+        - sku
+        - unit_price
+        - currency
+        - available_quantity
+        - minimum_order_quantity
+        - lead_time_days
+        - quote_expiration_date
+
+      properties:
+        quote_id:
+          type: string
+
+        supplier_id:
+          type: string
+
+        sku:
+          type: string
+
+        unit_price:
+          type: number
+          format: double
+          minimum: 0
+          exclusiveMinimum: true
+
+        currency:
+          type: string
+          pattern: "^[A-Z]{3}$"
+
+        available_quantity:
+          type: integer
+          minimum: 0
+
+        minimum_order_quantity:
+          type: integer
+          minimum: 1
+
+        lead_time_days:
+          type: integer
+          minimum: 0
+
+        quote_expiration_date:
+          type: string
+          format: date
+
+    ErrorResponse:
+      type: object
+      required:
+        - error_code
+        - message
+
+      properties:
+        error_code:
+          type: string
+
+        message:
+          type: string
