@@ -8,7 +8,8 @@ info:
     MOQ, lead-time, and pricing information.
 
 servers:
-  - url: https://api.example.com
+  - url: http://127.0.0.1:4010
+    description: Local supplier mock API
 
 paths:
   /suppliers/{supplierId}/quotes/{sku}:
@@ -48,17 +49,18 @@ paths:
           content:
             application/json:
               schema:
-                type: object
-                required:
-                  - quote_id
-                  - supplier_id
-                  - sku
-                  - unit_price
-                  - currency
-                  - available_quantity
-                  - minimum_order_quantity
-                  - lead_time_days
-                  - quote_expiration_date
+                $ref: "#/components/schemas/SupplierQuote"
+
+              example:
+                quote_id: Q-10045
+                supplier_id: SUP-102
+                sku: LAP-100
+                unit_price: 420.00
+                currency: EUR
+                available_quantity: 100
+                minimum_order_quantity: 10
+                lead_time_days: 8
+                quote_expiration_date: "2026-12-15"
 
                 properties:
                   quote_id:
