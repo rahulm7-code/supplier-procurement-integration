@@ -8,328 +8,482 @@
   },
   "item": [
     {
-      "name": "Get Supplier Quote - Missing Quantity",
-      "event": [
+      "name": "Supplier Quote API",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 400\", function () {",
-              "    pm.response.to.have.status(400);",
-              "});",
-              "",
-              "pm.test(\"Response contains INVALID_REQUEST error\", function () {",
-              "    const jsonData = pm.response.json();",
-              "",
-              "    pm.expect(jsonData.error_code).to.eql(\"INVALID_REQUEST\");",
-              "    pm.expect(jsonData.message).to.eql(\"requestedQuantity is required.\");",
-              "});"
-            ]
-          }
-        }
-      ],
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "http://127.0.0.1:4010/suppliers/SUP-102/quotes/LAP-100",
-          "protocol": "http",
-          "host": [
-            "127",
-            "0",
-            "0",
-            "1"
+          "name": "Get Supplier Quote - Missing Quantity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains INVALID_REQUEST error\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.error_code).to.eql(\"INVALID_REQUEST\");",
+                  "    pm.expect(jsonData.message).to.eql(\"requestedQuantity is required.\");",
+                  "});"
+                ]
+              }
+            }
           ],
-          "port": "4010",
-          "path": [
-            "suppliers",
-            "SUP-102",
-            "quotes",
-            "LAP-100"
-          ]
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/SUP-102/quotes/LAP-100",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "SUP-102",
+                "quotes",
+                "LAP-100"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Supplier Quote - Valid Request",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains expected supplier and SKU\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.supplier_id).to.eql(\"SUP-102\");",
+                  "    pm.expect(jsonData.sku).to.eql(\"LAP-100\");",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains required quote fields\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData).to.have.property(\"quote_id\");",
+                  "    pm.expect(jsonData).to.have.property(\"unit_price\");",
+                  "    pm.expect(jsonData).to.have.property(\"currency\");",
+                  "    pm.expect(jsonData).to.have.property(\"available_quantity\");",
+                  "    pm.expect(jsonData).to.have.property(\"minimum_order_quantity\");",
+                  "    pm.expect(jsonData).to.have.property(\"lead_time_days\");",
+                  "    pm.expect(jsonData).to.have.property(\"quote_expiration_date\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": false,
+            "followRedirects": true,
+            "protocolVersion": "auto",
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/SUP-102/quotes/LAP-100?requestedQuantity=48",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "SUP-102",
+                "quotes",
+                "LAP-100"
+              ],
+              "query": [
+                {
+                  "key": "requestedQuantity",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Supplier Quote - Zero Quantity",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains invalid integer error\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.error_code).to.eql(\"INVALID_REQUEST\");",
+                  "    pm.expect(jsonData.message).to.eql(\"requestedQuantity must be an integer.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": false,
+            "followRedirects": true,
+            "protocolVersion": "auto",
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/SUP-102/quotes/LAP-100?requestedQuantity=abc",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "SUP-102",
+                "quotes",
+                "LAP-100"
+              ],
+              "query": [
+                {
+                  "key": "requestedQuantity",
+                  "value": "abc"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Supplier Quote - Invalid Quantity Type",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 400\", function () {",
+                  "    pm.response.to.have.status(400);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains quantity boundary error\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.error_code).to.eql(\"INVALID_REQUEST\");",
+                  "    pm.expect(jsonData.message).to.eql(\"requestedQuantity must be greater than 0.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": false,
+            "followRedirects": true,
+            "protocolVersion": "auto",
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/SUP-102/quotes/LAP-100?requestedQuantity=0",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "SUP-102",
+                "quotes",
+                "LAP-100"
+              ],
+              "query": [
+                {
+                  "key": "requestedQuantity",
+                  "value": "0"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Supplier Quote - Supplier Service Error",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 500\", function () {",
+                  "    pm.response.to.have.status(500);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains supplier service error\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.error_code).to.eql(\"SUPPLIER_SERVICE_ERROR\");",
+                  "    pm.expect(jsonData.message).to.eql(",
+                  "        \"The supplier quote service is currently unavailable.\"",
+                  "    );",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": false,
+            "followRedirects": true,
+            "protocolVersion": "auto",
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/SUP-ERROR/quotes/LAP-100?requestedQuantity=48",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "SUP-ERROR",
+                "quotes",
+                "LAP-100"
+              ],
+              "query": [
+                {
+                  "key": "requestedQuantity",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "Get Supplier Quote - Unknown Supplier",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 404\", function () {",
+                  "    pm.response.to.have.status(404);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains RESOURCE_NOT_FOUND error\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.error_code).to.eql(\"RESOURCE_NOT_FOUND\");",
+                  "    pm.expect(jsonData.message).to.eql(\"Supplier or SKU could not be found.\");",
+                  "});"
+                ]
+              }
+            }
+          ],
+          "protocolProfileBehavior": {
+            "disableCookies": false,
+            "followRedirects": true,
+            "protocolVersion": "auto",
+            "strictSSL": false
+          },
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/suppliers/SUP-999/quotes/LAP-100?requestedQuantity=48",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "suppliers",
+                "SUP-999",
+                "quotes",
+                "LAP-100"
+              ],
+              "query": [
+                {
+                  "key": "requestedQuantity",
+                  "value": "48"
+                }
+              ]
+            }
+          },
+          "response": []
         }
-      },
-      "response": []
+      ]
     },
     {
-      "name": "Get Supplier Quote - Valid Request",
-      "event": [
+      "name": "FX Rate API",
+      "item": [
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 200\", function () {",
-              "    pm.response.to.have.status(200);",
-              "});",
-              "",
-              "pm.test(\"Response contains expected supplier and SKU\", function () {",
-              "    const jsonData = pm.response.json();",
-              "",
-              "    pm.expect(jsonData.supplier_id).to.eql(\"SUP-102\");",
-              "    pm.expect(jsonData.sku).to.eql(\"LAP-100\");",
-              "});",
-              "",
-              "pm.test(\"Response contains required quote fields\", function () {",
-              "    const jsonData = pm.response.json();",
-              "",
-              "    pm.expect(jsonData).to.have.property(\"quote_id\");",
-              "    pm.expect(jsonData).to.have.property(\"unit_price\");",
-              "    pm.expect(jsonData).to.have.property(\"currency\");",
-              "    pm.expect(jsonData).to.have.property(\"available_quantity\");",
-              "    pm.expect(jsonData).to.have.property(\"minimum_order_quantity\");",
-              "    pm.expect(jsonData).to.have.property(\"lead_time_days\");",
-              "    pm.expect(jsonData).to.have.property(\"quote_expiration_date\");",
-              "});"
-            ]
-          }
-        }
-      ],
-      "protocolProfileBehavior": {
-        "disableCookies": false,
-        "followRedirects": true,
-        "protocolVersion": "auto",
-        "strictSSL": false
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/suppliers/SUP-102/quotes/LAP-100?requestedQuantity=48",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "suppliers",
-            "SUP-102",
-            "quotes",
-            "LAP-100"
-          ],
-          "query": [
+          "name": "Get FX Rate - Invalid Currency",
+          "event": [
             {
-              "key": "requestedQuantity",
-              "value": "48"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 422\", function () {",
+                  "    pm.response.to.have.status(422);",
+                  "});",
+                  "",
+                  "pm.test(\"Response identifies invalid currency\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.status).to.eql(422);",
+                  "    pm.expect(jsonData.message).to.include(\"invalid currency\");",
+                  "});"
+                ]
+              }
             }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Supplier Quote - Zero Quantity",
-      "event": [
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fxBaseUrl}}/rate/ABC/USD",
+              "host": [
+                "{{fxBaseUrl}}"
+              ],
+              "path": [
+                "rate",
+                "ABC",
+                "USD"
+              ]
+            }
+          },
+          "response": []
+        },
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 400\", function () {",
-              "    pm.response.to.have.status(400);",
-              "});",
-              "",
-              "pm.test(\"Response contains invalid integer error\", function () {",
-              "    const jsonData = pm.response.json();",
-              "",
-              "    pm.expect(jsonData.error_code).to.eql(\"INVALID_REQUEST\");",
-              "    pm.expect(jsonData.message).to.eql(\"requestedQuantity must be an integer.\");",
-              "});"
-            ]
-          }
-        }
-      ],
-      "protocolProfileBehavior": {
-        "disableCookies": false,
-        "followRedirects": true,
-        "protocolVersion": "auto",
-        "strictSSL": false
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/suppliers/SUP-102/quotes/LAP-100?requestedQuantity=abc",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "suppliers",
-            "SUP-102",
-            "quotes",
-            "LAP-100"
-          ],
-          "query": [
+          "name": "Get EUR to USD Rate",
+          "event": [
             {
-              "key": "requestedQuantity",
-              "value": "abc"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Currency pair is EUR to USD\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.base).to.eql(\"EUR\");",
+                  "    pm.expect(jsonData.quote).to.eql(\"USD\");",
+                  "});",
+                  "",
+                  "pm.test(\"Exchange rate is a positive number\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.rate).to.be.a(\"number\");",
+                  "    pm.expect(jsonData.rate).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains a rate date\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData).to.have.property(\"date\");",
+                  "    pm.expect(jsonData.date).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                  "});"
+                ]
+              }
             }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Supplier Quote - Invalid Quantity Type",
-      "event": [
+          ],
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fxBaseUrl}}/rate/EUR/USD",
+              "host": [
+                "{{fxBaseUrl}}"
+              ],
+              "path": [
+                "rate",
+                "EUR",
+                "USD"
+              ]
+            }
+          },
+          "response": []
+        },
         {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 400\", function () {",
-              "    pm.response.to.have.status(400);",
-              "});",
-              "",
-              "pm.test(\"Response contains quantity boundary error\", function () {",
-              "    const jsonData = pm.response.json();",
-              "",
-              "    pm.expect(jsonData.error_code).to.eql(\"INVALID_REQUEST\");",
-              "    pm.expect(jsonData.message).to.eql(\"requestedQuantity must be greater than 0.\");",
-              "});"
-            ]
-          }
-        }
-      ],
-      "protocolProfileBehavior": {
-        "disableCookies": false,
-        "followRedirects": true,
-        "protocolVersion": "auto",
-        "strictSSL": false
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/suppliers/SUP-102/quotes/LAP-100?requestedQuantity=0",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "suppliers",
-            "SUP-102",
-            "quotes",
-            "LAP-100"
-          ],
-          "query": [
+          "name": "Get EUR to USD Rate Copy",
+          "event": [
             {
-              "key": "requestedQuantity",
-              "value": "0"
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.test(\"Status code is 200\", function () {",
+                  "    pm.response.to.have.status(200);",
+                  "});",
+                  "",
+                  "pm.test(\"Currency pair is EUR to USD\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.base).to.eql(\"EUR\");",
+                  "    pm.expect(jsonData.quote).to.eql(\"USD\");",
+                  "});",
+                  "",
+                  "pm.test(\"Exchange rate is a positive number\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData.rate).to.be.a(\"number\");",
+                  "    pm.expect(jsonData.rate).to.be.above(0);",
+                  "});",
+                  "",
+                  "pm.test(\"Response contains a rate date\", function () {",
+                  "    const jsonData = pm.response.json();",
+                  "",
+                  "    pm.expect(jsonData).to.have.property(\"date\");",
+                  "    pm.expect(jsonData.date).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
+                  "});"
+                ]
+              }
             }
-          ]
-        }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Supplier Quote - Supplier Service Error",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 500\", function () {",
-              "    pm.response.to.have.status(500);",
-              "});",
-              "",
-              "pm.test(\"Response contains supplier service error\", function () {",
-              "    const jsonData = pm.response.json();",
-              "",
-              "    pm.expect(jsonData.error_code).to.eql(\"SUPPLIER_SERVICE_ERROR\");",
-              "    pm.expect(jsonData.message).to.eql(",
-              "        \"The supplier quote service is currently unavailable.\"",
-              "    );",
-              "});"
-            ]
-          }
-        }
-      ],
-      "protocolProfileBehavior": {
-        "disableCookies": false,
-        "followRedirects": true,
-        "protocolVersion": "auto",
-        "strictSSL": false
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/suppliers/SUP-ERROR/quotes/LAP-100?requestedQuantity=48",
-          "host": [
-            "{{baseUrl}}"
           ],
-          "path": [
-            "suppliers",
-            "SUP-ERROR",
-            "quotes",
-            "LAP-100"
-          ],
-          "query": [
-            {
-              "key": "requestedQuantity",
-              "value": "48"
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{fxBaseUrl}}/rate/EUR/USD",
+              "host": [
+                "{{fxBaseUrl}}"
+              ],
+              "path": [
+                "rate",
+                "EUR",
+                "USD"
+              ]
             }
-          ]
+          },
+          "response": []
         }
-      },
-      "response": []
-    },
-    {
-      "name": "Get Supplier Quote - Unknown Supplier",
-      "event": [
-        {
-          "listen": "test",
-          "script": {
-            "type": "text/javascript",
-            "exec": [
-              "pm.test(\"Status code is 404\", function () {",
-              "    pm.response.to.have.status(404);",
-              "});",
-              "",
-              "pm.test(\"Response contains RESOURCE_NOT_FOUND error\", function () {",
-              "    const jsonData = pm.response.json();",
-              "",
-              "    pm.expect(jsonData.error_code).to.eql(\"RESOURCE_NOT_FOUND\");",
-              "    pm.expect(jsonData.message).to.eql(\"Supplier or SKU could not be found.\");",
-              "});"
-            ]
-          }
-        }
-      ],
-      "protocolProfileBehavior": {
-        "disableCookies": false,
-        "followRedirects": true,
-        "protocolVersion": "auto",
-        "strictSSL": false
-      },
-      "request": {
-        "method": "GET",
-        "header": [],
-        "url": {
-          "raw": "{{baseUrl}}/suppliers/SUP-999/quotes/LAP-100?requestedQuantity=48",
-          "host": [
-            "{{baseUrl}}"
-          ],
-          "path": [
-            "suppliers",
-            "SUP-999",
-            "quotes",
-            "LAP-100"
-          ],
-          "query": [
-            {
-              "key": "requestedQuantity",
-              "value": "48"
-            }
-          ]
-        }
-      },
-      "response": []
+      ]
     }
   ],
   "variable": [
     {
       "key": "baseUrl",
+      "value": ""
+    },
+    {
+      "key": "fxBaseUrl",
       "value": ""
     }
   ]
