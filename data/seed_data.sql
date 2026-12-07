@@ -1,0 +1,44 @@
+USE SupplierProcurementIntegration;
+GO
+
+INSERT INTO procurement_decision (
+    procurement_request_id,
+    supplier_id,
+    sku,
+    requested_quantity,
+    supplier_unit_cost_usd,
+    purchase_value_usd,
+    approval_status,
+    exception_codes
+)
+VALUES
+(
+    'PR-1001',
+    'SUP-102',
+    'LAP-100',
+    48,
+    454.48,
+    21815.14,
+    'MANAGER_APPROVAL_REQUIRED',
+    NULL
+),
+(
+    'PR-2001',
+    'SUP-205',
+    'MON-200',
+    30,
+    240.07,
+    7202.24,
+    'EXCEPTION',
+    'INSUFFICIENT_AVAILABLE_QUANTITY,LEAD_TIME_EXCEEDED'
+),
+(
+    'PR-3001',
+    'SUP-102',
+    'LAP-100',
+    48,
+    NULL,
+    NULL,
+    'EXCEPTION',
+    'UNSUPPORTED_CURRENCY'
+);
