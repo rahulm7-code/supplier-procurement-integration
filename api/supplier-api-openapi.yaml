@@ -62,51 +62,7 @@ paths:
                 lead_time_days: 8
                 quote_expiration_date: "2026-12-15"
 
-                properties:
-                  quote_id:
-                    type: string
 
-                  supplier_id:
-                    type: string
-
-                  sku:
-                    type: string
-
-                  unit_price:
-                    type: number
-                    format: double
-                    minimum: 0
-                    exclusiveMinimum: true
-
-                  currency:
-                    type: string
-                    pattern: "^[A-Z]{3}$"
-
-                  available_quantity:
-                    type: integer
-                    minimum: 0
-
-                  minimum_order_quantity:
-                    type: integer
-                    minimum: 1
-
-                  lead_time_days:
-                    type: integer
-                    minimum: 0
-
-                  quote_expiration_date:
-                    type: string
-                    format: date
-              example:
-                quote_id: Q-10045
-                supplier_id: SUP-102
-                sku: LAP-100
-                unit_price: 420.00
-                currency: EUR
-                available_quantity: 100
-                minimum_order_quantity: 10
-                lead_time_days: 8
-                quote_expiration_date: "2026-12-15"
 
         "400":
           description: Invalid request parameters

@@ -115,7 +115,7 @@
           "response": []
         },
         {
-          "name": "Get Supplier Quote - Zero Quantity",
+          "name": "Get Supplier Quote - Invalid Quantity Type",
           "event": [
             {
               "listen": "test",
@@ -167,7 +167,7 @@
           "response": []
         },
         {
-          "name": "Get Supplier Quote - Invalid Quantity Type",
+          "name": "Get Supplier Quote - Zero Quantity",
           "event": [
             {
               "listen": "test",
@@ -370,59 +370,6 @@
         },
         {
           "name": "Get EUR to USD Rate",
-          "event": [
-            {
-              "listen": "test",
-              "script": {
-                "type": "text/javascript",
-                "exec": [
-                  "pm.test(\"Status code is 200\", function () {",
-                  "    pm.response.to.have.status(200);",
-                  "});",
-                  "",
-                  "pm.test(\"Currency pair is EUR to USD\", function () {",
-                  "    const jsonData = pm.response.json();",
-                  "",
-                  "    pm.expect(jsonData.base).to.eql(\"EUR\");",
-                  "    pm.expect(jsonData.quote).to.eql(\"USD\");",
-                  "});",
-                  "",
-                  "pm.test(\"Exchange rate is a positive number\", function () {",
-                  "    const jsonData = pm.response.json();",
-                  "",
-                  "    pm.expect(jsonData.rate).to.be.a(\"number\");",
-                  "    pm.expect(jsonData.rate).to.be.above(0);",
-                  "});",
-                  "",
-                  "pm.test(\"Response contains a rate date\", function () {",
-                  "    const jsonData = pm.response.json();",
-                  "",
-                  "    pm.expect(jsonData).to.have.property(\"date\");",
-                  "    pm.expect(jsonData.date).to.match(/^\\d{4}-\\d{2}-\\d{2}$/);",
-                  "});"
-                ]
-              }
-            }
-          ],
-          "request": {
-            "method": "GET",
-            "header": [],
-            "url": {
-              "raw": "{{fxBaseUrl}}/rate/EUR/USD",
-              "host": [
-                "{{fxBaseUrl}}"
-              ],
-              "path": [
-                "rate",
-                "EUR",
-                "USD"
-              ]
-            }
-          },
-          "response": []
-        },
-        {
-          "name": "Get EUR to USD Rate Copy",
           "event": [
             {
               "listen": "test",

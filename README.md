@@ -171,7 +171,8 @@ supplier-procurement-integration/
 ├── sql/          # Table definition and database validation queries
 ├── src/          # Decision engine, service and database integration
 ├── tests/        # Automated unit and orchestration tests
-└── README.md     # Project overview and setup guide
+├── requirements.txt # Python dependency
+└── README.md        # Project overview and setup guide
 ```
 
 ## Run Locally
@@ -183,7 +184,7 @@ Prerequisites: Python 3, Git and the `pyodbc` package. For the full database-bac
 ```bash
 git clone https://github.com/rahulm7-code/supplier-procurement-integration.git
 cd supplier-procurement-integration
-python -m pip install pyodbc
+python -m pip install -r requirements.txt
 ```
 
 On Windows, use `py` in place of `python` if needed. Run the commands from the repository root.
